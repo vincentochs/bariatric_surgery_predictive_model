@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#2c3e50" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      onerror="this.href='./assets/css/bootstrap.min.css'"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      onerror="this.href='./assets/fonts/fontawesome-free-7.0.1-web/css/all.min.css'"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+      onerror="this.onerror=null; this.href='data:text/css,body{font-family:Arial,sans-serif}'"
+    />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <title>
+      Development of a predictive model for postoperative BMI and diabetes mellitus
+      outcomes to optimize metabolic bariatric surgery
+    </title>
+  </head>
+  <body>
+    <!-- Skip navigation link for screen readers -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <nav
+      class="navbar navbar-expand-lg navbar-theme rounded sticky-top"
+      aria-label="Main navigation"
+    >
+      <div class="container-fluid">
+        <div class="navbar-collapse justify-content-center d-flex">
+          <ul class="navbar-nav flex-row align-items-center gap-2">
+            <li class="nav-item">
+              <a class="nav-link p-0" href="#" aria-label="Home">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  fill="currentColor"
+                  class="bi bi-house"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"
+                  />
+                </svg>
+              </a>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle custom-caret d-inline-flex align-items-center gap-1 text-secondary"
+                href="#"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                More Research
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  fill="currentColor"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"
+                  />
+                </svg>
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="#"
+                    >Development of a predictive model for postoperative BMI and
+                    diabetes mellitus outcomes to optimize metabolic bariatric
+                    surgery</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <div class="app-container" id="main-content" role="main">
+      <section class="container py-3 my-0 text-center hero-section">
+        <h1 class="hero-title mb-3">
+          Development of a predictive model for postoperative BMI and diabetes mellitus
+          outcomes to optimize metabolic bariatric surgery
+        </h1>
+        <!-- <p class="fs-5 text-secondary hero-subtitle mb-3">
+          Surgery for Obesity and Related Diseases 20 (2024) 1234–1243
+        </p> -->
+
+        <div class="authors-section" role="region" aria-labelledby="authors-heading">
+          <h2 id="authors-heading" class="visually-hidden">Research Authors</h2>
+          <p class="mb-1" aria-label="List of research authors with their institutional affiliations">
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Biomedical Engineering, Faculty of Medicine, University of Basel, Allschwil, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="vincent-ochs-affiliation"
+              >Vincent Ochs</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of General, Visceral, Transplantation, Vascular, and Pediatric Surgery, University Hospital Wuerzburg, Wuerzburg, Germany"
+              role="button"
+              tabindex="0"
+              aria-describedby="lars-kollmann-affiliation"
+              >Lars Kollmann</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Visceral Surgery, Cantonal Hospital Baselland, Liestal, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="ilan-rosenblum-affiliation"
+              >Ilan Rosenblum</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Clarunis, Department of Visceral Surgery, University Center for Gastrointestinal and Liver Diseases, St. Clara Hospital and University Hospital, Basel, Switzerland; Johannes Kepler University Linz, Medical Faculty, Linz, Austria"
+              role="button"
+              tabindex="0"
+              aria-describedby="adisa-poljo-affiliation"
+              >Adisa Poljo</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Biomedical Engineering, Faculty of Medicine, University of Basel, Allschwil, Switzerland;Institute for Medical Informatics, University of Applied Sciences of Northwestern Switzerland, Muttenz, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="andreas-heule-affiliation"
+              >Andreas Heule</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Surgery, Cantonal Hospital Glarus, Glarus, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="bassey-enodien-affiliation"
+              >Bassey Enodien</span
+            >,<br />
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Surgery, East Carolina University, Brody School of Medicine, Greenville, NC, USA"
+              role="button"
+              tabindex="0"
+              aria-describedby="maryna-chumakova-affiliation"
+              >Maryna Chumakova-Orin</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Surgery, East Carolina University, Brody School of Medicine, Greenville, NC, USA"
+              role="button"
+              tabindex="0"
+              aria-describedby="eric-demaria-affiliation"
+              >Eric J. DeMaria</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="University Institute of Internal Medicine, Cantonal Hospital Baselland, Liestal, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="emanuel-burri-affiliation"
+              >Emanuel Burri</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Visceral Surgery, Cantonal Hospital Baselland, Liestal, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="jasmin-zeindler-affiliation"
+              >Jasmin Zeindler</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Visceral Surgery, Cantonal Hospital Baselland, Liestal, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="reinhard-stoll-affiliation"
+              >Reinhard Stoll</span
+            >,<br />
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Visceral Surgery, Cantonal Hospital Baselland, Liestal, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="otto-kollmar-affiliation"
+              >Otto Kollmar</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Visceral Surgery, Cantonal Hospital Baselland, Liestal, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="robert-rosenberg-affiliation"
+              >Robert Rosenberg</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Surgery, Cantonal Hospital Thurgau, Frauenfeld, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="pascal-probst-affiliation"
+              >Pascal Probst</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Surgery, Cantonal Hospital Thurgau, Frauenfeld, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="markus-muller-affiliation"
+              >Markus K. Muller</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Biomedical Engineering, Faculty of Medicine, University of Basel, Allschwil, Switzerland; Clarunis, Department of Visceral Surgery, University Center for Gastrointestinal and Liver Diseases, St. Clara Hospital and University Hospital, Basel, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="joel-lavanchy-affiliation"
+              >Joël L. Lavanchy</span
+            >,<br />
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Clarunis, Department of Visceral Surgery, University Center for Gastrointestinal and Liver Diseases, St. Clara Hospital and University Hospital, Basel, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="stephanie-taha-affiliation"
+              >Stephanie Taha-Mehlitz</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Clarunis, Department of Visceral Surgery, University Center for Gastrointestinal and Liver Diseases, St. Clara Hospital and University Hospital, Basel, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="beat-muller-affiliation"
+              >Beat P. Müller</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Surgery, Kantonspital Baden, Baden, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="daniel-frey-affiliation"
+              >Daniel M. Frey</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of General, Transplant and Liver Surgery, Medical University of Warsaw, Poland"
+              role="button"
+              tabindex="0"
+              aria-describedby="piotr-kalinwoski-affiliation"
+              >Piotr Kalinwoski</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of General, Transplant and Liver Surgery, Medical University of Warsaw, Poland"
+              role="button"
+              tabindex="0"
+              aria-describedby="marta-przybysz-affiliation"
+              >Marta Przybysz</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of General, Transplant and Liver Surgery, Medical University of Warsaw, Poland"
+              role="button"
+              tabindex="0"
+              aria-describedby="mateusz-bartkowiak-affiliation"
+              >Mateusz Bartkowiak</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of General Surgery, Marmara University Faculty of Medicine, Istanbul, Turkey"
+              role="button"
+              tabindex="0"
+              aria-describedby="muhammed-dalkilic-affiliation"
+              >Muhammed Said Dalkilic</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of General Surgery, Marmara University Faculty of Medicine, Istanbul, Turkey"
+              role="button"
+              tabindex="0"
+              aria-describedby="abdullah-sisik-affiliation"
+              >Abdullah Sisik</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="iNOVA4Health, NOVA Medical School, Faculty of Medical Sciences, NOVA University of Lisbon, Lisbon, Portugal"
+              role="button"
+              tabindex="0"
+              aria-describedby="rodrigo-oliveira-affiliation"
+              >Rodrigo Otavio Carvalho De Oliveria</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="iNOVA4Health, NOVA Medical School, Faculty of Medical Sciences, NOVA University of Lisbon, Lisbon, Portugal"
+              role="button"
+              tabindex="0"
+              aria-describedby="fatima-martins-affiliation"
+              >Fatima Martins</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Surgery, Faculty of Medicine and Health, Örebro University, Örebro; Sweden"
+              role="button"
+              tabindex="0"
+              aria-describedby="erik-stenberg-affiliation"
+              >Erik Stenberg</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Surgery and Department of Clinical and Experimental Medicine, Linköping University, Norrköping, Sweden"
+              role="button"
+              tabindex="0"
+              aria-describedby="ellen-andersson-affiliation"
+              >Ellen Andersson</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Surgery and Department of Clinical and Experimental Medicine, Linköping University, Norrköping, Sweden"
+              role="button"
+              tabindex="0"
+              aria-describedby="torsten-olbers-affiliation"
+              >Torsten Olbers</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of General, Visceral, Transplantation, Vascular, and Pediatric Surgery, University Hospital Wuerzburg, Wuerzburg, Germany"
+              role="button"
+              tabindex="0"
+              aria-describedby="sven-flemming-affiliation"
+              >Sven Flemming</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of General, Visceral, Transplantation, Vascular, and Pediatric Surgery, University Hospital Wuerzburg, Wuerzburg, Germany"
+              role="button"
+              tabindex="0"
+              aria-describedby="florian-seyfried-affiliation"
+              >Florian Seyfried</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Visceral, Transplant and Thoracic Surgery, Center of Operative Medicine, Medical University of Innsbruck, Innsbruck, Austria"
+              role="button"
+              tabindex="0"
+              aria-describedby="florian-ponholzer-affiliation"
+              >Florian Ponholzer</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Visceral, Transplant and Thoracic Surgery, Center of Operative Medicine, Medical University of Innsbruck, Innsbruck, Austria"
+              role="button"
+              tabindex="0"
+              aria-describedby="annemarie-weissenbacher-affiliation"
+              >Annemarie Weissenbacher</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Visceral, Transplant and Thoracic Surgery, Center of Operative Medicine, Medical University of Innsbruck, Innsbruck, Austria."
+              role="button"
+              tabindex="0"
+              aria-describedby="dietmar-ofner-affiliation"
+              >Dietmar Öfner</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Surgery, University Medical Center Mannheim, Medical Faculty Mannheim, Heidelberg University, Mannheim, Germany"
+              role="button"
+              tabindex="0"
+              aria-describedby="johanna-betzler-affiliation"
+              >Johanna Betzler</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Surgery, University Medical Center Mannheim, Medical Faculty Mannheim, Heidelberg University, Mannheim, Germany"
+              role="button"
+              tabindex="0"
+              aria-describedby="mirko-otto-affiliation"
+              >Mirko Otto</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department Clinical research, University of Basel, Basel, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="ralph-peterli-affiliation"
+              >Ralph Peterli</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Biomedical Engineering, Faculty of Medicine, University of Basel, Allschwil, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="philippe-cattin-affiliation"
+              >Philippe C. Cattin</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Biomedical Engineering, Faculty of Medicine, University of Basel, Allschwil, Switzerland;
+            Department of General, Visceral, Transplantation, Vascular, and Pediatric Surgery, University Hospital Wuerzburg, Wuerzburg, Germany; 
+            Department of Surgery, East Carolina University, Brody School of Medicine, Greenville, NC, USA"
+              role="button"
+              tabindex="0"
+              aria-describedby="anas-taha-affiliation"
+              >Anas Taha</span
+            >
+          </p>
+        </div>
+
+        <div class="publication-header text-center mb-3">
+          <div class="institution-badge mb-2">
+            <span class="badge bg-primary-subtle text-primary px-2 py-1 rounded-pill" style="font-size: 1.15em;">
+              <i class="fas fa-university me-1"></i>
+            University of Basel, Department of Biomedical Engineering
+          </span>
+          </div>
+          <div class="publication-timeline">
+            <p class="text-muted mb-0 small">
+              <i class="fas fa-calendar-alt me-1 text-primary"></i>
+              <span class="timeline-text">Received: 12 January 2024</span>
+              <span class="mx-2 text-muted">•</span>
+              <span class="timeline-text">Accepted: 30 June 2024</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-center pill-row pb-2">
+          <a href="https://diabetesmellitus.streamlit.app/" target="_blank" class="btn btn-light btn-icon border border-1">
+            <i class="fas fa-rocket"></i>
+            Web Application
+          </a>
+          <a href="#application-demo" class="btn btn-light btn-icon border border-1">
+            <i class="fa-solid fa-play"></i>
+            Video
+          </a>
+        </div>
+      </section>
+
+      <section class="py-3 section-academic">
+        <div class="container">
+          <h2 class="h4 text-center mb-3">Abstract</h2>
+          <div class="web-app-card col-lg-10 mx-auto">
+            <div class="abstract-card">
+              <div class="abstract-text">
+                <p class="lh-lg" style="color: black !important;">
+                  <strong>Background:</strong> Metabolic bariatric surgery (MBS) is currently the most efficient treatment option for obesity and associated comorbidities, including Type 2 diabetes mellitus (T2D). However, predicting long-term outcomes such as postoperative Body Mass Index (BMI) trajectories and T2D remission remain challenging. Thus, predictive outcome models are essential for guiding clinical decisions and personalizing follow-up care.
+                </p>
+                <p class="lh-lg" style="color: black !important;">
+                  <strong>Methods:</strong> This multicenter retrospective study included 9,652 adult patients who underwent bariatric surgery between 2012 and 2023 in eleven centers across Europe. A two-stage machine learning framework was developed. The first stage used ensemble-based regression models (XGBoost, Random Forest, HistGradient Boosting, Multilayer Perceptron) to predict postoperative BMI at eight intervals up to 5 years. The second stage classified T2D remission using preoperative data and predicted BMI trajectories with the same algorithms. Data preprocessing included iterative imputation, SMOTETomek resampling, polynomial feature expansion, normalization, and one-hot encoding. Model performance was evaluated using 10-Fold Cross Validation. A web-based application was developed to deliver individually accessible predictions.
+                </p>
+                <p class="lh-lg" style="color: black !important;">
+                  <strong>Findings:</strong> The regression model achieved a root mean squared error (RMSE) of 2.93 kg/m² and median absolute deviation (MAD) of 1.99 kg/m² at 1 year, and 3.60 kg/m² and 1.98 kg/m², respectively, at 5 years. The T2D classification model reached a macro averaged F1 score of 0.92, with 5-year precision and recall of 0.93 and 0.88. Inclusion of dynamic BMI predictions significantly improved classification performance over baseline-only models. Model performance was consistent across sites and surgical subtypes.
+                </p>
+                <p class="lh-lg" style="color: black !important;">
+                  <strong>Interpretation:</strong> This study demonstrates that integrating dynamic BMI trajectories with preoperative data enhances prediction of long-term metabolic outcomes after MBS. The model supports personalized clinical decision-making. A web application was constructed to enable real-time, patient-specific risk assessment. These findings highlight the potential of artificial intelligence to improve postoperative care and long-term outcomes in obesity treatment.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-3 section-academic-alt concept-section">
+        <div class="container">
+          <h2 class="h4 text-center mb-3">General Concept</h2>
+          <div class="col-lg-10 mx-auto concept-text section-shell">
+            <p class="lh-lg fw-medium" style="color: black !important;">
+              The global prevalence of obesity has surged dramatically over the past decades, becoming a significant public health concern. Obesity is a multifactorial chronic disease associated with multiple comorbidities that lead to decreased life expectancy. Bariatric surgery has emerged as the most effective intervention for achieving substantial and sustainable weight loss while improving obesity-related comorbidities and prolonging life expectancy. Its positive effects on diabetes mellitus type II (T2D), arterial hypertension, obstructive sleep apnea and hyperlipidemia have been described by multiple studies.
+            </p>
+            <p class="lh-lg" style="color: black !important;">
+              Despite extensive preoperative assessment and prior attempts to develop prediction models, individual outcomes after bariatric surgery, particularly long-term BMI and T2D trajectories, remain difficult to predict.
+            </p>
+            <p class="lh-lg" style="color: black !important;">
+              Identifying preoperative factors that influence and could predict postoperative BMI trajectory and T2D remission would guide preoperative decision-making, improve patient outcomes and offer realistic expectancy for individualized treatment strategies that remain a key clinical challenge.
+            </p>
+            <p class="lh-lg" style="color: black !important;">
+              Factors such as age, gender, severity of diabetes (preoperative HbA1c, diabetes duration, insulin treatment), waist circumference, medication history, prior weight loss attempts, and psychosocial characteristics have all been implicated in predicting weight loss and metabolic improvement 7,8,9. However, traditional statistical models have struggled to integrate these complex, multidimensional patient profiles into accurate, individualized predictions of postoperative outcomes 10, and to create prediction models for both, BMI and T2D prediction for different surgical approaches. Machine learning methods offer the advantage of identifying intricate patterns within data that may be difficult to capture using conventional statistical techniques. In particular, ensemble methods such as XGBoost, Random Forest, and Hist Gradient Boosting that combine the predictions of many smaller models to achieve more robust and accurate results, have shown promising performance in complex healthcare prediction tasks.
+            </p>
+            <p class="lh-lg" style="color: black !important;">
+              These models excel in capturing non-linear dependencies and feature interactions, making them well-suited for predicting BMI progression and metabolic outcomes after bariatric surgery.
+            </p>
+            <p class="lh-lg" style="color: black !important;">
+              Recently, some studies developed machine learning algorithms to predict bariatric surgery outcomes in large patient cohorts 15,16. These models achieved high predictive accuracy for weight and BMI trajectories up to five years after bariatric surgery, with a favorable mean absolute deviation (MAD) compared to retrospectively assessed values.
+            </p>
+            <p class="lh-lg" style="color: black !important;">
+              Challenges for these models are the quality of the data for the learning process and the prospective evaluation of the prediction.
+            </p>
+            <p class="lh-lg" style="color: black !important;">
+              To date, no model has been developed using machine learning methods to predict the longitudinal course of T2D after sleeve gastrectomy (SG) or Roux-en-Y gastric bypass (RYGB).
+            </p>
+            <p class="lh-lg" style="color: black !important;">
+              Our study leverages a two-stage machine learning framework using international, multicenter, retrospective data to build a model for BMI and T2D prediction after bariatric surgery to address these challenges.
+            </p>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="py-3 section-academic-alt">
+        <div class="container">
+        <h2 class="h5 text-center mb-3">Results</h2>
+        <div class="col-lg-10 mx-auto section-shell">
+          <div class="results-content">
+            <div class="mb-4">
+              <h4 class="h6 fw-bold text-primary mb-2" style="color: black !important;">BMI Regression (best model: Hist Gradient Boosting):</h4>
+              <p class="mb-0 lh-lg" style="color: black !important;">
+              1-year RMSE ≈ 2.9 kg/m² · 5-year RMSE ≈ 3.6 kg/m²
+            </p>
+            </div>
+
+            <div class="mb-4">
+              <h4 class="h6 fw-bold text-success mb-2" style="color: black !important;">T2D Classification (best model: Random Forest):</h4>
+              <p class="mb-0 lh-lg" style="color: black !important;">
+              Macro F1 ≈ 0.92 (Precision ≈ 0.93, Recall ≈ 0.88)
+            </p>
+          </div>
+
+            <div class="mb-4">
+              <h4 class="h6 fw-bold text-info mb-2" style="color: black !important;">Cross-clinic validation:</h4>
+              <p class="mb-0 lh-lg" style="color: black !important;">
+                Performance remained stable across centers (RMSE in 2.7 – 4.0 range)
+            </p>
+          </div>
+
+            <div class="mb-4">
+              <p class="lh-lg fw-medium">
+                Predicted BMI trajectories closely match observed curves for both RYGB and SG, capturing the rapid early weight loss and later plateau phases.
+            </p>
+          </div>
+
+            <div class="mb-0">
+              <p class="lh-lg fw-medium">
+                T2D remission probabilities evolve in agreement with clinical expectations, peaking at ~12–24 months.
+              </p>
+            </div>
+            
+            <hr class="my-4" style="height: 2px; border: none; background: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,0.25), rgba(0,0,0,0));" />
+            <div class="mb-0 text-center">
+              <p class="lh-lg fw-semibold mb-2" style="color: black !important;">
+                Figure 1: Predicted vs. real BMI curves for the two different surgical interventions.
+              </p>
+              <img
+                src="./assets/images/efigure_4.png"
+                alt="Predicted vs real postoperative BMI curves for RYGB and LSG"
+                class="img-fluid rounded shadow mb-3"
+                style="max-height: 420px; object-fit: contain;"
+              />
+              <div class="text-start">
+                <p class="lh-lg mb-2 fst-italic" style="color: black !important;">
+                  This figure illustrates the predicted vs. real postoperative BMI trajectories over 5 years for two types of bariatric surgeries (RYGB, LSG). Solid lines with shaded areas represent the predicted BMI values with their associated 95% confidence intervals for each surgery type. Dashed lines represent the real, observed BMI values from the dataset. RYGB shows the most favorable BMI reduction. The confidence intervals highlight the prediction uncertainty, and the close alignment of predicted and real curves indicates good model performance in approximating postoperative BMI trends.
+                </p>
+                <ul class="list-unstyled lh-lg mb-0 fst-italic" style="color: black !important;">
+                  <li><strong>LSG:</strong> Laparoscopic Sleeve Gastrectomy</li>
+                  <li><strong>RYGB:</strong> Roux-en-Y Gastric Bypass</li>
+                </ul>
+              </div>
+              <hr class="my-4" style="height: 2px; border: none; background: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,0.25), rgba(0,0,0,0));" />
+              <p class="lh-lg fw-semibold mb-2" style="color: black !important;">
+                Figure 2: Diabetes Mellitus remission probability – stratified by surgical intervention.
+              </p>
+              <img
+                src="./assets/images/efigure_5.png"
+                alt="Predicted vs real diabetes remission probabilities for RYGB and LSG"
+                class="img-fluid rounded shadow mb-3"
+                style="max-height: 420px; object-fit: contain;"
+              />
+              <div class="text-start">
+                <p class="lh-lg mb-2 fst-italic" style="color: black !important;">
+                  This figure shows the predicted vs. real diabetes remission probability over 5 years for two bariatric surgery types (RYGB, LSG). Solid lines with shaded confidence bands represent the model-predicted remission probabilities along with their 95% confidence intervals. Dashed lines indicate the observed (real) remission rates in the patient dataset. The figure highlights that RYGB consistently shows the highest remission probability over time. After peaking around 12–24 months, the remission probabilities slightly decline across all surgery types, reflecting realistic clinical patterns of partial diabetes recurrence over long-term follow-up.
+                </p>
+                <ul class="list-unstyled lh-lg mb-0 fst-italic" style="color: black !important;">
+                  <li><strong>LSG:</strong> Laparoscopic Sleeve Gastrectomy</li>
+                  <li><strong>RYGB:</strong> Roux-en-Y Gastric Bypass</li>
+                </ul>
+              </div>
+              <hr class="my-4" style="height: 2px; border: none; background: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,0.25), rgba(0,0,0,0));" />
+              <p class="lh-lg fw-semibold mb-2" style="color: black !important;">
+                eFigure 3: Diabetes Mellitus remission probability – stratified by age.
+              </p>
+              <img
+                src="./assets/images/efigure_6.png"
+                alt="Diabetes remission probability stratified by age for different bariatric surgery types"
+                class="img-fluid rounded shadow mb-3"
+                style="width: 100%; max-width: 748px; max-height: 420px; object-fit: contain;"
+              />
+              <div class="text-start">
+                <p class="lh-lg mb-2 fst-italic" style="color: black !important;">
+                  This figure shows the predicted diabetes remission probability as a function of age for the three bariatric surgery types (RYGB, LSG). Lines with shaded confidence bands represent the predicted remission probability across different age groups, with 95% confidence intervals. Younger patients (aged 20–40 years) show higher predicted remission probabilities, while older patients (above 60–70 years) have markedly lower chances of achieving diabetes remission, independent of surgery type. RYGB demonstrates the highest remission probabilities across all age groups, followed by LSG. This figure illustrates the inverse relationship between age and metabolic improvement, aligning with clinical observations that younger patients benefit more from bariatric surgery in terms of diabetes resolution.
+                </p>
+                <ul class="list-unstyled lh-lg mb-0 fst-italic" style="color: black !important;">
+                  <li><strong>LSG:</strong> Laparoscopic Sleeve Gastrectomy</li>
+                  <li><strong>RYGB:</strong> Roux-en-Y Gastric Bypass</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-4 section-academic web-app-section" id="video-section">
+        <div class="container">
+          <div class="col-lg-10 mx-auto">
+            <div class="web-app-heading text-center mb-4">
+              <span class="web-app-icon">
+                <i class="fas fa-laptop-medical"></i>
+              </span>
+              <h2 class="h4 mb-1">Web Application</h2>
+              <p class="text-muted mb-0">Predictive BMI & T2D insights at the point of care</p>
+            </div>
+
+            <div class="web-app-overview">
+              <div class="web-app-section-title">
+                <span class="icon-circle">
+                  <i class="fas fa-info-circle"></i>
+                </span>
+                <div>
+                  <h3 class="h6 mb-1">Application Overview</h3>
+                  <p class="text-muted mb-0">Built with Streamlit and our best-performing ML models.</p>
+                </div>
+              </div>
+              <p class="mb-0">
+                Our web-based application calculates postoperative BMI trajectories for both preoperative
+                and postoperative scenarios. Clinicians can explore validated predictions in real time,
+                comparing surgical strategies and tailoring follow-up regimens using interpretable charts.
+              </p>
+            </div>
+
+            <div class="web-app-features">
+              <div class="web-app-section-title mb-3">
+                <span class="icon-circle">
+                  <i class="fas fa-star-of-life"></i>
+                </span>
+                <h3 class="h6 mb-0">Key Features</h3>
+              </div>
+              <div class="row">
+                <div class="col-md-6">
+                  <ul class="feature-list">
+                    <li><i class="fas fa-check-circle text-success me-2"></i> Real-time BMI trajectory predictions</li>
+                    <li><i class="fas fa-check-circle text-success me-2"></i> Preoperative and postoperative scenario modeling</li>
+                    <li><i class="fas fa-check-circle text-success me-2"></i> Validated ensemble ML models with high accuracy</li>
+                  </ul>
+                </div>
+                <div class="col-md-6">
+                  <ul class="feature-list">
+                    <li><i class="fas fa-check-circle text-success me-2"></i> Intuitive, user-friendly interface for clinicians and patients</li>
+                    <li><i class="fas fa-check-circle text-success me-2"></i> Visual insights into T2D remission probabilities</li>
+                    <li><i class="fas fa-check-circle text-success me-2"></i> Secure, HIPAA/GDPR-compliant access with no PHI storage</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="web-app-demo" id="application-demo">
+              <div class="web-app-section-title mb-2">
+                <span class="icon-circle">
+                  <i class="fas fa-circle-play"></i>
+                </span>
+                <h3 class="h6 mb-0">Application Demo</h3>
+              </div>
+              <p class="mb-3">
+                Explore our demo to see how clinicians can create individualized BMI predictions,
+                model post-surgery scenarios, and deliver easy-to-understand T2D remission insights to patients.
+              </p>
+              <div class="video-panel mb-4">
+                <div class="ratio ratio-16x9">
+                  <video controls class="w-100" style="border-radius: 12px;">
+                    <source src="./assets/videos/diabetes_mellitus_app_video-3.25M-dft.webm" type="video/webm" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </div>
+            </div>
+
+            <div class="how-it-works-card mb-4">
+              <div class="web-app-section-title mb-2">
+                <span class="icon-circle">
+                  <i class="fas fa-gears"></i>
+                </span>
+                <h3 class="h6 mb-0">How It Works</h3>
+              </div>
+              <p class="mb-0">
+                The system analyzes patient data using trained predictive models to generate personalized forecasts for BMI trajectories
+                and T2D remission following metabolic bariatric surgery. Predictions are calculated across multiple time points, providing
+                detailed trajectory insights that support data-driven surgical planning and tailored follow-up care.
+              </p>
+            </div>
+
+            <div class="web-app-cta text-center">
+              <p class="mb-3">Experience personalized BMI and T2DM forecasts with our interactive web app.</p>
+              <a
+                href="https://diabetesmellitus.streamlit.app/"
+                target="_blank"
+                class="btn btn-primary btn-cta"
+              >
+                <i class="fas fa-external-link-alt me-2"></i>
+                Launch Diabetes Mellitus (DM) Predictor App
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-3 section-academic-alt">
+        <div class="container">
+        <h2 class="h5 text-center mb-3">Conclusion</h2>
+        <div class="col-lg-10 mx-auto section-shell">
+            <p class="lh-lg fw-medium conclusion-text" style="color: black !important;">
+              We developed and validated a scalable, clinically applicable machine-learning model to predict postoperative BMI trajectories and T2D remission after bariatric surgery. It achieved high accuracy across multiple cohorts and is deployed in a user-friendly web app for real-time, patient-specific decisions. By combining dynamic BMI evolution with preoperative factors, the tool supports personalized treatment, early risk detection, and improved long-term outcomes. Overall, it highlights how AI can enhance precision in obesity care and optimize bariatric surgery results.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="container text-center">
+          <p class="mb-0 text-light">&copy; Vincent Ochs</p>
+        </div>
+      </footer>
+
+    <!-- Polyfills for older browsers -->
+    <script>
+      // CSS Custom Properties polyfill for older browsers
+      if (!window.CSS || !window.CSS.supports || !window.CSS.supports('color', 'var(--test)')) {
+        // Add fallback classes for browsers that don't support CSS custom properties
+        document.documentElement.className += ' no-css-vars';
+      }
+      
+      // Flexbox polyfill check
+      if (!window.CSS || !window.CSS.supports || !window.CSS.supports('display', 'flex')) {
+        document.documentElement.className += ' no-flexbox';
+      }
+    </script>
+    
+    <!-- Bootstrap JS with fallback -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./assets/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Initialize Bootstrap tooltips with browser compatibility
+      var tooltipTriggerList = [].slice.call(
+        document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      );
+      var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+      });
+      
+      // Fallback for browsers that don't support modern JavaScript features
+      if (!Array.prototype.map) {
+        Array.prototype.map = function(callback) {
+          var result = [];
+          for (var i = 0; i < this.length; i++) {
+            result.push(callback(this[i], i, this));
+          }
+          return result;
+        };
+      }
+      
+      if (!Array.prototype.slice) {
+        Array.prototype.slice = function(start, end) {
+          var result = [];
+          var startIdx = start || 0;
+          var endIdx = end || this.length;
+          for (var i = startIdx; i < endIdx; i++) {
+            result.push(this[i]);
+          }
+          return result;
+        };
+      }
+    </script>
+  </body>
+</html>
